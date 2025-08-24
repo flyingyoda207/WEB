@@ -92,5 +92,15 @@
       <h1>VBPS NOIDA</h1>
       <p class="tagline">Internal Use Only – Info Leaks</p>
     </main>
+    <script>
+    fetch('/.netlify/functions/get-ip')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('ip').textContent = data;
+      })
+      .catch(() => {
+        document.getElementById('ip').textContent = "Could not fetch IP.";
+      });
+  </script>
   </body>
 </html>
